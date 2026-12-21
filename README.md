@@ -1,5 +1,7 @@
 # Route, Price, and Prove Every Inference Request
 
+> **Launchpad Lab (75min) — Intel Flightpath** — Part of [Launchpad](https://github.com/jkershawrh/launchpad) and [Intel AI Launchpad](https://github.com/jkershawrh/intel-ai-launchpad). Composes `semantic-routing` + `token-cost` + `evidence-gate` into one governed inference pipeline. Also mirrored to Intel. See also: [docs.redhat.com/learn/ai-quickstarts](https://www.docs.redhat.com/learn/ai-quickstarts).
+>
 > **Work in progress** — This lab is under active development. APIs, charts, and content may change without notice.
 
 75-minute lab composing semantic routing, token-cost metering, and evidence-gating into one governed inference pipeline on OpenShift.

@@ -40,6 +40,7 @@ frontend:
   repository: governed-lab-frontend
   tag: latest
   pullPolicy: IfNotPresent
+  model: governed-model
 
 service:
   port: 8080

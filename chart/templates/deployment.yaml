@@ -25,12 +25,54 @@ spec:
           imagePullPolicy: {{ index $.Values $stage "pullPolicy" }}
           ports:
             - name: http
-              containerPort: 8080
+              containerPort: {{ if eq $stage "frontend" }}7860{{ else }}8080{{ end }}
           env:
             - name: INFERENCE_ENDPOINT
               value: {{ $.Values.inference_endpoint | quote }}
             - name: RETRIEVAL_ENDPOINT
               value: {{ $.Values.retrieval_endpoint | quote }}
+{{- if eq $stage "router" }}
+            - name: METER_URL
+              value: "http://{{ include "governed-lab.fullname" $ }}-meter:{{ $.Values.service.port }}"
+            - name: ROUTER_LISTEN
+              value: "0.0.0.0:8080"
+{{- else if eq $stage "meter" }}
+            - name: METER_BACKEND_URL
+              value: "http://{{ include "governed-lab.fullname" $ }}-gate:{{ $.Values.service.port }}"
+            - name: GATE_URL
+              value: "http://{{ include "governed-lab.fullname" $ }}-gate:{{ $.Values.service.port }}"
+            - name: METER_CONFIG
+              value: "/etc/token-cost/pricing.yaml"
+            - name: METER_LISTEN
+              value: "0.0.0.0:8080"
+{{- if $.Values.inference_api_key.secretName }}
+            - name: METER_BACKEND_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $.Values.inference_api_key.secretName }}
+                  key: {{ $.Values.inference_api_key.key }}
+{{- end }}
+{{- else if eq $stage "gate" }}
+            - name: GATE_LISTEN
+              value: "0.0.0.0:8080"
+{{- if $.Values.inference_api_key.secretName }}
+            - name: INFERENCE_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $.Values.inference_api_key.secretName }}
+                  key: {{ $.Values.inference_api_key.key }}
+{{- end }}
+{{- else if eq $stage "frontend" }}
+            - name: ROUTER_URL
+              value: "http://{{ include "governed-lab.fullname" $ }}-router:{{ $.Values.service.port }}"
+            - name: LAB_MODEL
+              value: {{ $.Values.frontend.model | default "governed-model" | quote }}
+{{- end }}
+{{- if eq $stage "meter" }}
+          volumeMounts:
+            - name: pricing
+              mountPath: /etc/token-cost
+{{- end }}
           readinessProbe:
             httpGet: { path: /readyz, port: http }
           livenessProbe:
@@ -41,4 +83,10 @@ spec:
             capabilities: { drop: ["ALL"] }
             readOnlyRootFilesystem: true
             runAsNonRoot: true
+{{- if eq $stage "meter" }}
+      volumes:
+        - name: pricing
+          configMap:
+            name: {{ include "governed-lab.fullname" $ }}-pricing
+{{- end }}
 {{- end }}

@@ -1,0 +1,7 @@
+mode: monitor
+warn_at_remaining: 1.0
+models:
+  default:
+    prompt_per_1k: 0.005
+    completion_per_1k: 0.015
+budgets: []

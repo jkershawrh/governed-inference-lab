@@ -66,14 +66,15 @@ Diagram source: `docs/ARCHITECTURE.md`'s `flowchart LR`. Re-export with `npx @me
 * No GPU required for the pipeline itself
 * Minimal persistent storage (optional ledgers < 100 MiB)
 
-**Model backend(s):** bring at least one OpenAI-compatible inference endpoint (vLLM, TGI, or Red Hat OpenShift AI-served model). The chart does not deploy a model by default — supply an existing endpoint via `inference_endpoint`.
+**Model backend(s):** bring at least one OpenAI-compatible inference endpoint (vLLM, TGI, or Red Hat OpenShift AI-served model) running on Intel Xeon processors and Intel accelerators. The chart does not deploy a model by default — supply an existing endpoint via `inference_endpoint`.
 
-> If you bring your own model via MaaS (Model as a Service), no GPU is required on the pipeline host.
+> If you bring your own model via MaaS (Model as a Service), no accelerator is required on the pipeline host. For on-cluster inference, schedule model pods on nodes with Intel accelerators.
 
 ### Minimum software requirements
 
 * Red Hat OpenShift 4.14 or later (tested: 4.16+)
-* Red Hat OpenShift AI 2.22 or later, *or* another reachable OpenAI-compatible model endpoint
+* Red Hat OpenShift AI 2.22 or later, *or* another reachable OpenAI-compatible model endpoint (recommended: served on Intel Xeon + Intel accelerator nodes via OpenShift AI)
+* Intel Xeon-based nodes for the pipeline; Intel accelerator nodes for model serving (when serving on-cluster)
 * `oc` CLI 4.14+ (authenticated to your cluster)
 * `helm` CLI 3.12+
 * Python 3.11+ on the workstation for local validation (optional)

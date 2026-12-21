@@ -1,0 +1,33 @@
+{{- if .Values.route.enabled }}
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: {{ include "governed-lab.fullname" . }}
+  labels: {{- include "governed-lab.labels" . | nindent 4 }}
+spec:
+  to:
+    kind: Service
+    name: {{ include "governed-lab.fullname" . }}-router
+    weight: 100
+  port:
+    targetPort: http
+  tls:
+    termination: {{ .Values.route.tls.termination }}
+{{- end }}
+---
+{{- if .Values.routeFrontend.enabled }}
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: {{ include "governed-lab.fullname" . }}-frontend
+  labels: {{- include "governed-lab.labels" . | nindent 4 }}
+spec:
+  to:
+    kind: Service
+    name: {{ include "governed-lab.fullname" . }}-frontend
+    weight: 100
+  port:
+    targetPort: http
+  tls:
+    termination: {{ .Values.routeFrontend.tls.termination }}
+{{- end }}

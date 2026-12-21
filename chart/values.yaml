@@ -1,0 +1,63 @@
+replicaCount: 1
+
+# External model endpoint — no hard-coded hosts; supply at install time
+inference_endpoint: ""
+retrieval_endpoint: ""
+
+inference_api_key:
+  secretName: ""
+  key: api-key
+
+router:
+  enabled: true
+  repository: governed-lab-router
+  tag: latest
+  pullPolicy: IfNotPresent
+
+meter:
+  enabled: true
+  repository: governed-lab-meter
+  tag: latest
+  pullPolicy: IfNotPresent
+  pricing:
+    config: |
+      mode: monitor
+      warn_at_remaining: 1.0
+      models:
+        default:
+          prompt_per_1k: 0.005
+          completion_per_1k: 0.015
+      budgets: []
+
+gate:
+  enabled: true
+  repository: governed-lab-gate
+  tag: latest
+  pullPolicy: IfNotPresent
+
+frontend:
+  enabled: true
+  repository: governed-lab-frontend
+  tag: latest
+  pullPolicy: IfNotPresent
+
+service:
+  port: 8080
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 1000m
+    memory: 256Mi
+
+route:
+  enabled: true
+  tls:
+    termination: edge
+
+routeFrontend:
+  enabled: true
+  tls:
+    termination: edge

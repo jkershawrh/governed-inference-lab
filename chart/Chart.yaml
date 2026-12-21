@@ -1,0 +1,10 @@
+apiVersion: v2
+name: governed-inference-lab
+description: Route, Price, and Prove Every Inference Request — governed pipeline composing semantic-routing + token-cost + evidence-gate
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+maintainers:
+  - name: praxis-lab factory
+    url: https://github.com/jkershawrh/praxis-lab
+keywords: [governed-inference, routing, finops, evidence-gate, openshift-ai, quickstart]

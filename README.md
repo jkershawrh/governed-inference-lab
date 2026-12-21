@@ -144,6 +144,10 @@ No `ClusterRole` or cluster-scoped creation is needed.
 
 ### Validating the deployment
 
+We show both paths — use either; both prove the same chain.
+
+**Option A — Terminal (`oc` + `curl`)**
+
 1. Check pods:
 
    ```bash
@@ -151,13 +155,12 @@ No `ClusterRole` or cluster-scoped creation is needed.
    # expect: governed-lab-router, governed-lab-meter, governed-lab-gate, governed-lab-frontend Running
    ```
 
-2. Get the pipeline URL (OpenShift Route, edge TLS):
+2. Get the pipeline URLs:
 
    ```bash
    LAB_URL="https://$(oc get route governed-lab -n ${PROJECT} -o jsonpath='{.spec.host}')"
-   echo "${LAB_URL}"
    FRONTEND_URL="https://$(oc get route governed-lab-frontend -n ${PROJECT} -o jsonpath='{.spec.host}')"
-   echo "${FRONTEND_URL}"
+   echo "${LAB_URL}" ; echo "${FRONTEND_URL}"
    ```
 
 3. Send a governed request and observe all three stages:
@@ -167,21 +170,30 @@ No `ClusterRole` or cluster-scoped creation is needed.
      -d '{"model":"YOUR_MODEL_NAME","messages":[{"role":"user","content":"Write a Python function to reverse a string."}],"max_tokens":64}' \
      "${LAB_URL}/v1/chat/completions" | jq .
 
-   # Router header shows selected backend
-   # Meter header shows cost
-   # Gate header shows pass/block
-
-   # Check spend ledger
-   curl -sf "${LAB_URL}/spend/alice" | jq .
-
-   # Check gate audit
-   curl -sf "${LAB_URL}/gate/audit?caller=alice" | jq .
-
-   # Prometheus metrics
+   curl -sf "${LAB_URL}/spend/alice" | jq .          # Meter ledger — leave with this for Finance
+   curl -sf "${LAB_URL}/gate/audit?caller=alice" | jq .  # Gate audit — leave with this for Compliance
    curl -sf "${LAB_URL}/metrics" | head -40
    ```
 
-4. Open the Gradio journey UI at `${FRONTEND_URL}` for the interactive walkthrough.
+4. Or open the Gradio journey UI at `${FRONTEND_URL}` — send a prompt, watch Router label → Meter cost → Gate verdict update live.
+
+**Option B — OpenShift Console (no terminal)**
+
+1. **Developer → Topology → governed-inference-lab** — 4 pods (router/meter/gate/frontend) should be dark-blue (Running). Click a pod → Logs to see `Router selected label=code` / `Meter cost=$0.0012` / `Gate verdict: pass`.
+
+   ![Topology view — four governed services Running](docs/images/console-topology.png)
+
+2. **Networking → Routes → governed-lab** → Location URL → copy. Same for `governed-lab-frontend`.
+
+   ![Routes — pipeline and frontend Routes with edge TLS](docs/images/console-routes.png)
+
+3. **Secrets → governed-lab-backend** confirms the API key is mounted (value hidden) — learner shows this to prove the pipeline is wired without exposing the key.
+
+   ![Secrets — backend credential mounted, value masked](docs/images/console-secrets.png)
+
+4. **Observe → Metrics** (or `curl /metrics` from the Route) — `meter_cost_total` and `gate_verdict_total` increment as you use the Gradio UI.
+
+> **Screenshots:** `docs/images/console-*.png` are placeholders until captured live on the execution cluster (Red Hat OpenShift 4.16 + OpenShift AI). Both paths produce the same leave-artifacts: the ledger JSON and audit JSON you export from the Gradio UI or `curl`.
 
 ### Delete
 

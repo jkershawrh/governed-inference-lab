@@ -1,8 +1,13 @@
 replicaCount: 1
 
-# External model endpoint — no hard-coded hosts; supply at install time
+# OpenShift AI LLMInferenceService Route, e.g. https://<model>-predictor-<ns>.apps.<domain>/v1
+# No hard-coded hosts; supply at install time
 inference_endpoint: ""
 retrieval_endpoint: ""
+# TrustyAI integration — enable when OpenShift AI TrustyAI service is deployed in the namespace
+# Set to true to emit bias/fairness metrics to the TrustyAI operator
+trustyai:
+  enabled: false
 
 inference_api_key:
   secretName: ""

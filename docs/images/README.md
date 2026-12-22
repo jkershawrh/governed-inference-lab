@@ -1,6 +1,6 @@
 # Images
 
-Console screenshots for evidence bundles — capture from OpenShift Console on `launchpad-flightpath-candidate` (Flightpath, OpenShift 4.16).
+Console screenshots for evidence bundles — capture from OpenShift Console on `launchpad-flightpath-candidate` (Flightpath, OpenShift 4.17).
 
 ## Required screenshots
 

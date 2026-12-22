@@ -74,10 +74,10 @@ Diagram source: `docs/ARCHITECTURE.md`'s `flowchart LR`. Re-export with `npx @me
 
 ### Minimum software requirements
 
-* Red Hat OpenShift 4.14 or later (tested: 4.16+)
-* Red Hat OpenShift AI 2.22 or later, *or* another reachable OpenAI-compatible model endpoint (recommended: served on Intel Xeon + Intel accelerator nodes via OpenShift AI)
+* Red Hat OpenShift 4.17 or later (tested: 4.17+)
+* Red Hat OpenShift AI 2.23 or later, *or* another reachable OpenAI-compatible model endpoint (recommended: served on Intel Xeon + Intel accelerator nodes via OpenShift AI)
 * Intel Xeon-based nodes for the pipeline; Intel accelerator nodes for model serving (when serving on-cluster)
-* `oc` CLI 4.14+ (authenticated to your cluster)
+* `oc CLI 4.17+ (authenticated to your cluster)
 * `helm` CLI 3.12+
 * Python 3.11+ on the workstation for local validation (optional)
 
@@ -195,7 +195,7 @@ We show both paths — use either; both prove the same chain.
 
 4. **Observe → Metrics** (or `curl /metrics` from the Route) — `meter_cost_total` and `gate_verdict_total` increment as you use the Gradio UI.
 
-> **Screenshots:** `docs/images/console-*.png` are placeholders until captured live on the execution cluster (Red Hat OpenShift 4.16 + OpenShift AI). Both paths produce the same leave-artifacts: the ledger JSON and audit JSON you export from the Gradio UI or `curl`.
+> **Screenshots:** `docs/images/console-*.png` are placeholders until captured live on the execution cluster (Red Hat OpenShift 4.17 + OpenShift AI). Both paths produce the same leave-artifacts: the ledger JSON and audit JSON you export from the Gradio UI or `curl`.
 
 ### Delete
 

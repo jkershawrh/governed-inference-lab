@@ -5,3 +5,7 @@ content:
   - url: .
     branches: main
     start_path: content
+ui:
+  bundle:
+    url: https://gitlab.com/antora/antora-ui-default/-/jobs/artifacts/main/raw/build/ui-bundle.zip?job=bundle-stable
+    snapshot: true

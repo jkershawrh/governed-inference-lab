@@ -44,7 +44,7 @@ npx --yes @mermaid-js/mermaid-cli -i docs/ARCHITECTURE.md -o docs/images/archite
 * Gate without evidence → `block` (never silently passed).
 * Caller identity is hashed before keying ledgers — never logged in cleartext.
 * No hostname is hard-coded — all endpoints arrive via `inference_endpoint` / `retrieval_endpoint` at deploy time.
-* Backend is an OpenShift AI LLMInferenceService (KServe) Route; any OpenAI-compatible endpoint may be used but the supported product path is Red Hat OpenShift AI 2.23+ on Intel Xeon + Intel accelerator nodes.
+* Backend is an OpenShift AI LLMInferenceService (KServe) Route; any OpenAI-compatible endpoint may be used but the supported product path is Red Hat OpenShift AI 3.5+ on Intel Xeon + Intel accelerator nodes.
 
 ## Variable-N composition
 

@@ -1,0 +1,9 @@
+FROM registry.access.redhat.com/ubi9/python-312:9.6
+WORKDIR /app
+COPY src/meter/requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY src/meter/meter.py ./
+COPY src/meter/pricing.yaml* ./
+USER 1001
+EXPOSE 8080
+CMD ["python3", "-u", "meter.py"]

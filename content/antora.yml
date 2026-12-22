@@ -1,0 +1,5 @@
+name: governed-inference-lab
+title: Governed Inference Lab
+version: 1.0.0
+nav:
+- modules/ROOT/nav.adoc

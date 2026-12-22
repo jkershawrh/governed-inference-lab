@@ -78,13 +78,22 @@ spec:
           livenessProbe:
             httpGet: { path: /healthz, port: http }
           resources: {{- toYaml $.Values.resources | nindent 12 }}
+          volumeMounts:
+{{- if eq $stage "meter" }}
+            - name: pricing
+              mountPath: /etc/token-cost
+{{- end }}
+            - name: tmp
+              mountPath: /tmp
           securityContext:
             allowPrivilegeEscalation: false
             capabilities: { drop: ["ALL"] }
             readOnlyRootFilesystem: true
             runAsNonRoot: true
-{{- if eq $stage "meter" }}
       volumes:
+        - name: tmp
+          emptyDir: {}
+{{- if eq $stage "meter" }}
         - name: pricing
           configMap:
             name: {{ include "governed-lab.fullname" $ }}-pricing

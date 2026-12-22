@@ -11,6 +11,7 @@ import re
 import sys
 import time
 import hashlib
+import ssl
 import urllib.request
 import urllib.error
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -53,7 +54,8 @@ def forward(body_bytes, headers):
         hdrs["Authorization"] = auth
     req = urllib.request.Request(url, data=body_bytes, headers=hdrs, method="POST")
     try:
-        with urllib.request.urlopen(req, timeout=120) as r:
+        ctx = ssl._create_unverified_context()
+        with urllib.request.urlopen(req, context=ctx, timeout=120) as r:
             return r.status, dict(r.headers), r.read()
     except urllib.error.HTTPError as e:
         return e.code, dict(e.headers), e.read()

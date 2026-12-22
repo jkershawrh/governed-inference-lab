@@ -6,10 +6,6 @@ inference_endpoint: ""
 retrieval_endpoint: ""
 # TrustyAI integration — enable when OpenShift AI TrustyAI service is deployed in the namespace
 # Set to true to emit bias/fairness metrics to the TrustyAI operator
-trustyai:
-  enabled: false
-
-inference_api_key:
   secretName: ""
   key: api-key
 
